@@ -6,6 +6,16 @@ Universidade Comunitária da Região de Chapecó (UNOCHAPECÓ) · Ciência da Co
 - **Integrantes** Bruno Antunes, Edson Leandro Soares, Pedro Toigo e Vitor Rodi
 - **Apresentação** 26 de novembro de 2026
 
+## Project overview (English)
+
+MaxClique is a Computer Science project from Unochapecó about finding the largest set of vertices in which every pair is connected. The interactive lab runs three approaches on the same graph: an exact brute-force search, a greedy heuristic, and local search.
+
+In the built-in example, the greedy approach stops at three vertices. Local search swaps one vertex and then expands the clique to four. Brute force independently confirms that four is optimal for this graph; local search does not guarantee an optimal result in general.
+
+**Try it locally:** Install a supported Node.js version (22.13+ on the 22.x line, 24.x, or 26 and later), then run `npm ci` and `npm run dev`. Open the address printed by Vite. In the default example, click **Executar todos** (Run all), select **Busca local** (Local search), and click **Ver etapas** (View steps) to see the swap.
+
+For the timing protocol, raw data, and limitations, see [Methodology](#metodologia) and [Measured results](#resultados-medidos) below.
+
 ## Contexto e objetivo
 
 O projeto reúne o TPE teórico, três implementações didáticas, um laboratório de grafos e uma avaliação experimental reproduzível. O objetivo é comparar validade, maximalidade, garantia de ótimo, custo e qualidade das estratégias em instâncias idênticas. [Relatório integrado em PDF](docs/academic/Relatorio_Integrado_Clique_Maxima.pdf)
