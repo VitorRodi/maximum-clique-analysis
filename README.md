@@ -110,7 +110,7 @@ devolver C
 
 Parte do guloso e aceita a primeira troca válida que permita crescimento após a expansão. Cada solução aceita é maior. Há O(n²) trocas por rodada, O(n³) por expansão e O(n) rodadas, com limite conservador O(n⁶). O espaço auxiliar é O(n), sem rastro. A busca termina em ótimo da vizinhança explorada ou no limite de rodadas. As estratégias são adaptações didáticas descritas no TPE.
 
-[Provas e complexidade detalhadas](docs/complexity-analysis.md) · [Passos no exemplo](docs/algorithms/example.md)
+[Provas e complexidade detalhadas](docs/complexity-analysis.md) · [Passos no exemplo](docs/algorithms/example.md) · [Contraexemplo: quando uma troca não basta](docs/algorithms/disconnected-trap.md)
 
 ## Metodologia
 
@@ -132,7 +132,7 @@ Em n = 20 e p = 50%, a mediana observada foi de 33,14 ms na força bruta, 0,0220
 
 Qualidade = 100 × |C| / ω(G). Desvio = 100 × (ω(G) − |C|) / ω(G). Os percentuais exigem ótimo certificado positivo. O grafo vazio é identificado separadamente.
 
-[Resultados e discussão](docs/experimental-results.md) · [Dados JSON](results/benchmark.json) · [CSV por execução](results/benchmark-samples.csv) · [CSV por instância](results/benchmark-instances.csv) · [CSV agregado](results/benchmark-summary.csv)
+[Resultados e discussão](docs/experimental-results.md) · [Como ler e cruzar os CSVs](docs/benchmark-csv-reference.md) · [Dados JSON](results/benchmark.json) · [CSV por execução](results/benchmark-samples.csv) · [CSV por instância](results/benchmark-instances.csv) · [CSV agregado](results/benchmark-summary.csv)
 
 ## Testes e limitações
 
