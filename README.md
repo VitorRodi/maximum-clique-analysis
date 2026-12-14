@@ -12,6 +12,8 @@ MaxClique is a Computer Science project from Unochapecó about finding the large
 
 In the built-in example, the greedy approach stops at three vertices. Local search swaps one vertex and then expands the clique to four. Brute force independently confirms that four is optimal for this graph; local search does not guarantee an optimal result in general.
 
+![Three captures from the MaxClique lab: greedy stops at X, A, B; local search swaps X for C, then adds D to reach four.](docs/assets/local-search-trace.png)
+
 **Try it locally:** Install a supported Node.js version (22.13+ on the 22.x line, 24.x, or 26 and later), then run `npm ci` and `npm run dev`. Open the address printed by Vite. In the default example, click **Executar todos** (Run all), select **Busca local** (Local search), and click **Ver etapas** (View steps) to see the swap.
 
 For the timing protocol, raw data, and limitations, see [Methodology](#metodologia) and [Measured results](#resultados-medidos) below.
