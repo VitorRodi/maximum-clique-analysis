@@ -13,3 +13,46 @@ No guloso, o primeiro conjunto de candidatos contém todos os vértices e X tem 
 Na busca local, remover X e inserir C preserva a adjacência entre todos em {A, B, C}. D é o candidato adjacente a esses três vértices. A inserção completa a primeira melhoria estrita. A clique de quatro é máxima por enumeração e também por inspeção: qualquer clique contendo X tem até três membros, qualquer clique com folha tem até dois e só A, B, C e D sobram.
 
 Os métodos, o pseudocódigo e seus invariantes estão no [README](../../README.md) e na [análise de complexidade](../complexity-analysis.md).
+
+## Quando o desempate altera a cardinalidade
+
+O X do TPE tem grau inicial maior que os demais. Para isolar o efeito da ordem em um **empate**, use estes dois JSONs em **Outros grafos**. Eles descrevem o mesmo grafo: um triângulo B–C–D ligado a A, que também tem duas folhas, E e F.
+
+**A antes de B:**
+
+```json
+{
+  "vertices": ["A", "B", "C", "D", "E", "F"],
+  "edges": [
+    ["A", "B"],
+    ["A", "E"],
+    ["A", "F"],
+    ["B", "C"],
+    ["B", "D"],
+    ["C", "D"]
+  ]
+}
+```
+
+**B antes de A:**
+
+```json
+{
+  "vertices": ["B", "A", "C", "D", "E", "F"],
+  "edges": [
+    ["A", "B"],
+    ["A", "E"],
+    ["A", "F"],
+    ["B", "C"],
+    ["B", "D"],
+    ["C", "D"]
+  ]
+}
+```
+
+Em cada importação, execute o **Guloso** e abra **Ver etapas**. A e B empatam com grau 3 no conjunto inicial, e o primeiro da lista vence:
+
+- **A primeiro:** os candidatos restantes são B, E e F, sem arestas entre si. B vem primeiro entre eles, e o guloso termina em {A, B}, tamanho 2.
+- **B primeiro:** os candidatos restantes são A, C e D. Só C e D têm uma aresta entre si. O guloso escolhe C e depois D, chegando a {B, C, D}, tamanho 3.
+
+Ambos os resultados são maximais, mas só o segundo é máximo. As seis arestas não mudaram: o desempate mudou a primeira escolha e, com ela, a cardinalidade da solução gulosa.
