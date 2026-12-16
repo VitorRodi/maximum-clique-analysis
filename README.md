@@ -47,6 +47,17 @@ npm run benchmark
 
 `npm run preview` serve o build local. `npm run benchmark` atualiza as medições e os agregados em `results/`. Preserve uma cópia dos dados anteriores se quiser comparar rodadas.
 
+### Como ler os resultados do laboratório
+
+Em **Resultados detalhados**, **Válida** quer dizer que todos os vértices retornados são vizinhos entre si. Só a força bruta concluída certifica o tamanho máximo; uma heurística pode igualar esse tamanho sem certificá-lo por conta própria.
+
+- **Limite de vértices:** a força bruta não foi executada. Por exemplo, com 21 vértices e o limite padrão de 20, ela não mostra tamanho nem tempo; o guloso e a busca local ainda podem rodar.
+- **Interrompido por tempo:** a força bruta mostra o tempo e a melhor clique encontrada até parar, sem garantia de que seja máxima.
+- **Cancelado:** o laboratório encerra a execução e não exibe resultado para o algoritmo ainda pendente. Os resultados já recebidos permanecem na tela.
+- **Limite de rodadas:** a busca local devolve sua melhor clique até então. O limite não significa que todas as trocas possíveis foram descartadas.
+
+O traço (—) em **Qualidade / desvio** não é 0%: falta um resultado para calcular a métrica, falta um ótimo certificado no grafo atual ou o ótimo é zero (grafo vazio).
+
 ## Tecnologias e arquitetura
 
 React, TypeScript e Vite compõem a interface. Tailwind CSS e estilos locais definem o layout. Cytoscape.js desenha os grafos e Recharts apresenta as medições de Node.js. Vitest, ESLint e Prettier verificam o código. Git e GitHub registram as etapas e GitHub Actions executa a integração contínua.
