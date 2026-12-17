@@ -2,6 +2,32 @@
 
 A instância está em `src/graphs/predefinedGraphs.ts`. A, B, C e D formam K₄. X tem seis vizinhos, A, B, E, F, G e H. E, F, G e H são folhas. A e B têm grau quatro. C e D têm grau três. A configuração dispõe os vértices como na Figura 1 do [TPE](../academic/TPE.pdf).
 
+## Reproduza o grafo pelo JSON
+
+Para reconstruir o **Exemplo do TPE** sem depender da seleção inicial, cole este JSON em **Outros grafos**. Mantenha a ordem de `vertices`: ela desempata A e B depois da escolha de X.
+
+```json
+{
+  "vertices": ["A", "B", "C", "D", "X", "E", "F", "G", "H"],
+  "edges": [
+    ["A", "B"],
+    ["A", "C"],
+    ["A", "D"],
+    ["B", "C"],
+    ["B", "D"],
+    ["C", "D"],
+    ["X", "A"],
+    ["X", "B"],
+    ["X", "E"],
+    ["X", "F"],
+    ["X", "G"],
+    ["X", "H"]
+  ]
+}
+```
+
+Depois de importar, clique em **Executar todos**. O quadro abaixo mostra os tamanhos esperados.
+
 | Método      | Trajetória observável                        | Resultado                            |
 | ----------- | -------------------------------------------- | ------------------------------------ |
 | Força bruta | Enumera 512 subconjuntos e visita A, B, C, D | 4, ótimo certificado                 |
