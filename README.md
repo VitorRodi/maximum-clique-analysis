@@ -67,6 +67,13 @@ A matriz ocupa Θ(n²) posições e fornece consulta de adjacência em O(1). O m
 { "vertices": ["A", "B"], "edges": [["A", "B"]] }
 ```
 
+### Se a importação do grafo falhar
+
+- Use até 200 vértices, com nomes distintos de 1 a 32 caracteres, sem espaços nas pontas nem caracteres de controle.
+- Cada aresta precisa ter dois nomes que já aparecem em `vertices`. Para manter um vértice isolado, liste-o em `vertices` sem criar aresta.
+- Não repita uma aresta em ordem inversa: `["A", "B"]` e `["B", "A"]` são a mesma ligação. Uma aresta de um vértice para ele mesmo também é inválida.
+- Se for comparar execuções do guloso, preserve a ordem de `vertices`: ela resolve empates de grau.
+
 ## Algoritmos e pseudocódigo
 
 ### Força bruta
