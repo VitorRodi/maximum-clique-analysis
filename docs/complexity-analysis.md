@@ -8,6 +8,8 @@ Na recursão, a profundidade i determina se o vértice i entra no subconjunto. C
 
 No grafo completo, todo par é testado. Para n ≥ 2, cada par aparece em 2ⁿ⁻² subconjuntos, totalizando C(n,2) · 2ⁿ⁻² consultas. Logo o pior caso é Θ(n² · 2ⁿ), compatível com a cota do TPE. A pilha, o subconjunto corrente e a incumbente ocupam O(n) além da matriz. A enumeração não materializa a potência de V.
 
+Exemplo com nove vértices, sem interrupção: tanto K₉ quanto o grafo sem arestas visitam **512 subconjuntos**. Em K₉, cada um dos 36 pares aparece em 128 subconjuntos, somando **4.608 consultas de adjacência**. Sem arestas, o primeiro par já reprova cada subconjunto de tamanho dois ou maior: **502 consultas**, pois o vazio e os nove unitários não consultam pares. São contagens do teste interno, não tempos de execução.
+
 A execução padrão aceita até 20 vértices. Após verificar o tempo inicial, o algoritmo consulta o relógio a cada 1.024 subconjuntos. Uma interrupção devolve uma incumbente válida, porém sem certificado. O cancelamento no navegador encerra o Worker, preserva resultados completos já recebidos e marca as tarefas pendentes como canceladas.
 
 ## Guloso construtivo
