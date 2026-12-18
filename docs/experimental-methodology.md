@@ -10,6 +10,15 @@ O benchmark em `src/benchmarks/run.ts` executa de forma independente da interfac
 - As 24 configurações produzem 120 grafos. Acrescenta-se o grafo do TPE como referência controlada.
 - Cada algoritmo elegível recebe um aquecimento por instância, excluído dos dados. São registradas cinco repetições, com rotação da ordem dos algoritmos. Todos usam o mesmo objeto Graph.
 
+### Exemplo: densidade nominal e efetiva
+
+Com cinco vértices, há dez pares possíveis. O parâmetro p = 20% dá a cada par uma chance de virar aresta; não obriga o grafo a ter duas arestas. No [CSV por instância](../results/benchmark-instances.csv), as linhas com os mesmos n e p mostram resultados diferentes:
+
+- `n5-p0.2-s11`: 1 aresta em 10 pares, densidade efetiva de 10%.
+- `n5-p0.2-s23`: 3 arestas em 10 pares, densidade efetiva de 30%.
+
+Mantenha n, p e semente para recriar os mesmos pares com o [gerador do projeto](../src/graphs/graphGenerator.ts). Para agrupar a configuração do experimento, use a densidade nominal; para descrever um grafo específico, use a efetiva.
+
 ## Medição e exclusões
 
 `performance.now()` mede tempo em milissegundos com alta resolução. A geração é registrada separadamente. A janela do algoritmo inclui seus contadores e exclui a verificação final de validade, outras agregações, Worker e renderização. A versão de navegador grava os rastros didáticos em uma janela própria. Os dois ambientes têm custos de execução distintos.
