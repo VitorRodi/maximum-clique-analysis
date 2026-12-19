@@ -17,3 +17,18 @@ Na amostra aleatória publicada, o cruzamento retorna:
 - `n100-p0.8-s37`: 20 → 21.
 
 Nessas três instâncias, `optimum` está vazio. A diferença mede vértices ganhos em relação ao guloso, não uma redução comprovada no desvio em relação ao ótimo.
+
+## Reproduza a mediana do resumo a partir das amostras
+
+Em [amostras](../results/benchmark-samples.csv), filtre `n=5`,
+`nominalDensity=0.2`, `algorithm=localSearch` e `status=completed`.
+Reúna as 25 medições de `elapsedMs` (cinco repetições para cada uma das
+cinco sementes). Ordenadas do menor ao maior, a 13ª vale **0,0254 ms**
+com arredondamento, o mesmo `medianMs` da linha correspondente no
+[resumo](../results/benchmark-summary.csv), onde a coluna se chama `density`.
+
+Se você calcular a mediana dos cinco valores de `medianMs` do
+[CSV por instância](../results/benchmark-instances.csv), obterá **0,0268 ms**.
+As duas contas resumem coisas diferentes: o resumo usa as medições
+individuais concluídas, não as medianas por grafo. Use os arquivos
+publicados para reproduzir esses valores; uma nova execução mede novos tempos.
