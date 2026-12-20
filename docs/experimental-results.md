@@ -36,6 +36,20 @@ A maior medição de força bruta com 20 vértices foi 67,8042 ms, com todas as 
 | Desvio médio nesses 60 grafos                          |  1,17% |       1,17% |
 | Melhores cliques observadas em n = 200, p = 80%        |     25 |          25 |
 
+Os três resultados abaixo do ótimo foram os mesmos para as duas heurísticas:
+
+| Instância        | Guloso e busca local | Ótimo certificado |
+| ---------------- | -------------------: | ----------------: |
+| `n20-p0.2-s37` |                    2 |                 3 |
+| `n20-p0.5-s37` |                    5 |                 6 |
+| `n20-p0.5-s71` |                    4 |                 5 |
+
+Para conferir, use o [CSV por instância](../results/benchmark-instances.csv).
+Exclua o TPE, filtre `greedy` ou `localSearch` e mantenha apenas linhas
+com `optimum` preenchido e maior que zero. Em cada um dos 60 grafos
+restantes, compare `size` com `optimum`. Uma linha sem ótimo conhecido
+não conta como erro nem como acerto.
+
 A busca local melhorou 3 de 120 grafos aleatórios, com n = 100 em todos: 4 → 5 para p = 20%, semente 71, 9 → 10 para p = 50%, semente 53, e 20 → 21 para p = 80%, semente 37. As três melhorias foram verificadas como cliques. Como ω(G) não foi certificado nesses tamanhos, o ganho é uma diferença de cardinalidade observada.
 
 Com 200 vértices, as duas heurísticas tiveram cardinalidade média de 5,0, 9,4 e 23,2 conforme p cresceu de 20% para 80%. Seus melhores valores foram 6, 10 e 25. A busca local igualou o guloso nos outros 117 casos aleatórios e o melhorou no exemplo TPE. Os resultados dependem do conjunto de instâncias e da vizinhança escolhida.
